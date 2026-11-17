@@ -26,9 +26,11 @@ has the short version; this page has every step and all the evidence.
   8 cm above my grasp point and go straight down. With all 10 recordings, success rose from **57% to 98%**,
   level with teleoperation (97%). In a controlled comparison on 5 recordings where only the approach changed,
   it rose from **66% to 98%**, repeated with two training seeds.
-- **What I learned.** A demonstration the robot can carry out is not necessarily one a policy can learn: the
-  scripted robot following my copied approach succeeded 95% of the time, the policy trained on it 66%. From a
-  human video, take the contact, not the path the hand travelled to get there. And fix what the policy
+- **What I learned.** The demonstrations themselves were fine: when the script replayed my copied motion,
+  knowing exactly where the bowl was, the robot succeeded 95% of the time. But the policy, which learned from
+  those same demonstrations and then had to act on its own from its camera images, succeeded only 66%. So a
+  motion that works when it is replayed is not necessarily one a policy can learn. From a human video, take
+  the contact, not the path the hand travelled to get there. And fix what the policy
   imitates before tuning how it learns.
 
 ![where the gripper first closes, per policy](../assets/where_gripper_closes.png)
